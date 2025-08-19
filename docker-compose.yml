@@ -1,0 +1,17 @@
+version: "3.9"
+services:
+  telethon-sidecar:
+    build: .
+    container_name: telethon-sidecar
+    environment:
+      - API_ID=${API_ID}
+      - API_HASH=${API_HASH}
+      - SESSION_NAME=${SESSION_NAME:-f_session}
+      - SESSION_DIR=/data/session
+      - BOT_USERNAME=${BOT_USERNAME:-@a_bot}
+      - AUTH_TOKEN=${AUTH_TOKEN:-change-me}
+      - WAIT_AFTER_SEND=12
+    volumes:
+      - ./data/session:/data/session
+    ports:
+      - "8000:8000"
